@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>egloos PRD — 05 검색·전체 포스트</title>
+<link rel="stylesheet" href="prd.css" />
+</head>
+<body>
+<header class="prd-top">
+  <div class="prd-top-inner">
+    <a class="prd-brand" href="index.html">egloos<span class="dot">.</span><span class="tag">PRD</span></a>
+    <nav class="prd-topnav">
+      <a href="index.html">개요</a>
+      <a href="01-home.html">홈</a>
+      <a href="02-post.html">콘텐츠</a>
+      <a href="03-channel.html">채널 상세</a>
+      <a href="04-channels.html">전체 채널</a>
+      <a href="05-search.html" class="on">검색·포스트</a>
+      <a href="06-my.html">MY</a>
+      <a href="07-mobile.html">모바일</a>
+      <a href="08-backend.html">개발 정의</a>
+    </nav>
+  </div>
+</header>
+
+<div class="prd-wrap">
+  <section class="prd-hero">
+    <div class="prd-kicker">화면 05 · 검색 · 전체 포스트</div>
+    <h1 class="prd-h1">검색 · 전체 포스트 — 썸네일 가치 중심 탐색</h1>
+    <p class="prd-lead">목록 탐색의 밀도와 시각적 단서를 동시에 잡습니다. 인기태그로 탐색을 시작하고,
+      썸네일을 키워 콘텐츠의 매력을 전달하며, 검색 결과에서도 바로 구독할 수 있게 합니다.</p>
+    <div class="prd-pillars">
+      <span class="prd-pill cross">연쇄 소비</span>
+      <span class="prd-pill retain">리텐션</span>
+    </div>
+  </section>
+
+  <section class="prd-sec">
+    <div class="prd-sec-head"><span class="prd-sec-num">＊</span><h2 class="prd-h2">v1.1 변경점</h2></div>
+    <div class="prd-call key">
+      <span class="ico">＊</span>
+      <div>
+        <p><b>인기태그 스펙아웃</b> — UI 구현 후 BE 집계 개발까지 미노출(영역 위 노출/숨김 토글).</p>
+        <p><b>최신순 / 인기순</b> 정렬 추가(<b>우측 정렬</b>, BE 구현 존재·즉시 적용 — 콘텐츠 증가 대비 추후 로직 개선 필요). 전체 포스트는 <b>페이지 타이틀(‘모든 포스트’) 제거</b> + 카테고리를 <b>2단 GNB</b>로(1차 단일 페이지). 검색 결과는 <b>‘포스트’ 섹션 타이틀·‘전체 포스트’ 바로가기 제거</b>. 채널 구독은 1차/2차 동작.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="prd-sec">
+    <div class="prd-sec-head"><span class="prd-sec-num">A</span><h2 class="prd-h2">Before → After</h2></div>
+    <div class="prd-ba">
+      <div class="prd-ba-col before">
+        <div class="prd-ba-tag"><span class="lbl">v0</span> 평범한 결과 목록</div>
+        <div class="prd-ba-body"><ul>
+          <li>작은 썸네일 + 텍스트 행, 빈 공간 발생</li>
+          <li>탐색 진입점(태그)·구독 동선 없음</li>
+        </ul></div>
+      </div>
+      <div class="prd-ba-col after">
+        <div class="prd-ba-tag"><span class="lbl">v1</span> 썸네일 중심 탐색</div>
+        <div class="prd-ba-body"><ul>
+          <li>상단 <b>인기태그</b> 진입(최근 3일 최다 생성)</li>
+          <li>PC도 <b>1열 가로형 + 큰 썸네일</b>(비율 유지, 여백 최소화)</li>
+          <li>읽기 소요 시간 표기 · 채널 박스 <b>구독 버튼</b></li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prd-sec">
+    <div class="prd-sec-head"><span class="prd-sec-num">B</span><h2 class="prd-h2">기능 명세</h2></div>
+    <div class="prd-spec">
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">인기태그 진입 <span class="prd-prio should">SHOULD</span></div>
+        <div class="prd-spec-desc">
+          <p>전체 포스트·검색 결과 페이지 상단에 인기태그 칩을 노출하고, 클릭 시 해당 태그 검색으로 이동한다.
+            카테고리 대신 <b>실제 콘텐츠 흐름(태그)</b>으로 탐색 진입점을 제공한다.</p>
+          <span class="prd-pillars"><span class="prd-pill cross">연쇄 소비</span></span>
+        </div>
+      </div>
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">정렬 · 헤더 정리 <span class="prd-prio must">MUST</span></div>
+        <div class="prd-spec-desc"><p>전체 포스트는 페이지 타이틀(‘모든 포스트’)을 제거하고 카테고리 2단 GNB부터 시작한다. 검색 결과는 ‘포스트’ 섹션 타이틀과 ‘전체 포스트’ 바로가기를 제거한다. 양 페이지 모두 <b>최신순/인기순 정렬을 우측 정렬</b>로 둔다.</p></div>
+      </div>
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">1열 가로형 + 큰 썸네일 <span class="prd-prio must">MUST</span></div>
+        <div class="prd-spec-desc"><p>PC에서도 한 줄에 1개(가로형)로 유지하고, 썸네일을 <b>비율을 유지한 채 키워</b> 아래 빈 공간을 없앤다(텍스트 세로 중앙).
+          썸네일에 콘텐츠 선택 가치가 크다는 기획 전제.</p></div>
+      </div>
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">읽기 시간 표기</div>
+        <div class="prd-spec-desc"><p>홈/최신 카드와 동일하게 날짜 옆에 읽기 소요 시간(임의값 기준)을 표기한다.</p></div>
+      </div>
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">검색 결과 채널 박스 구독</div>
+        <div class="prd-spec-desc"><p>검색 결과의 채널 박스에 구독 버튼을 둔다. 버튼은 채널 박스 <b>아래</b>에 배치해 기본 영역(폭)을 넘지 않게 한다.</p>
+          <span class="prd-pillars"><span class="prd-pill retain">리텐션</span><span class="prd-pill login">로그인</span></span>
+        </div>
+      </div>
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">모바일 대응</div>
+        <div class="prd-spec-desc"><p>단일 열 유지, 썸네일 축소 + 발췌 1줄로 압축해 스캔 효율을 높인다.</p></div>
+      </div>
+    </div>
+    <div class="prd-call be">
+      <span class="ico">!</span>
+      <div><span class="ttl">BE 검토 — 인기태그 집계</span>
+        <p>인기태그는 <b>최근 3일간 가장 많이 생성된 태그</b> 기준으로 산출한다. 전체 포스트·검색 결과 두 페이지에 동일 사용.
+          갱신 주기와 노출 개수 확정 필요. (연관 태그 추천은 현재 구현 범위 제외)</p></div>
+    </div>
+  </section>
+
+  <section class="prd-sec">
+    <div class="prd-sec-head"><span class="prd-sec-num">C</span><h2 class="prd-h2">관련 KPI</h2></div>
+    <div class="prd-table-wrap">
+      <table class="prd-table">
+        <thead><tr><th>축</th><th>지표</th><th>측정</th></tr></thead>
+        <tbody>
+          <tr><td><span class="prd-pill cross">연쇄</span></td><td class="kpi-name">인기태그 CTR · 결과→콘텐츠 진입률</td><td>태그 클릭, 결과 카드 클릭률(썸네일 확대 전후 A/B)</td></tr>
+          <tr><td><span class="prd-pill retain">리텐션</span></td><td class="kpi-name">검색 결과 내 구독 전환율</td><td>채널 박스 구독 클릭 / 노출</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="prd-pagenav">
+    <a href="04-channels.html"><span class="dir">이전</span><div class="ttl">← 04 전체 채널</div></a>
+    <a class="next" href="06-my.html"><span class="dir">다음</span><div class="ttl">06 · MY →</div></a>
+  </div>
+  <footer class="prd-foot">
+    <span>egloos 리디자인 PRD · 05 검색·전체 포스트</span>
+    <span><a href="../01_프로토타입_샘플/egloos v1.1 샘플 (오프라인).html">v1.1 검색 보기</a></span>
+  </footer>
+</div>
+</body>
+</html>

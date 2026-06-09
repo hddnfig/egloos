@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>egloos PRD — 03 채널 상세</title>
+<link rel="stylesheet" href="prd.css" />
+</head>
+<body>
+<header class="prd-top">
+  <div class="prd-top-inner">
+    <a class="prd-brand" href="index.html">egloos<span class="dot">.</span><span class="tag">PRD</span></a>
+    <nav class="prd-topnav">
+      <a href="index.html">개요</a>
+      <a href="01-home.html">홈</a>
+      <a href="02-post.html">콘텐츠</a>
+      <a href="03-channel.html" class="on">채널 상세</a>
+      <a href="04-channels.html">전체 채널</a>
+      <a href="05-search.html">검색·포스트</a>
+      <a href="06-my.html">MY</a>
+      <a href="07-mobile.html">모바일</a>
+      <a href="08-backend.html">개발 정의</a>
+    </nav>
+  </div>
+</header>
+
+<div class="prd-wrap">
+  <section class="prd-hero">
+    <div class="prd-kicker">화면 03 · 채널 상세</div>
+    <h1 class="prd-h1">채널 상세 — 창작자 중심의 구독 허브</h1>
+    <p class="prd-lead">유튜브 채널 페이지에 준하는 구조로, 채널 정체성을 명확히 하고 구독을 유도하며,
+      한 채널의 콘텐츠를 깊게 탐색하고 평가까지 확인할 수 있게 합니다.</p>
+    <div class="prd-pillars">
+      <span class="prd-pill retain">리텐션</span>
+      <span class="prd-pill cross">연쇄 소비</span>
+      <span class="prd-pill login">로그인 유도</span>
+    </div>
+  </section>
+
+  <section class="prd-sec">
+    <div class="prd-sec-head"><span class="prd-sec-num">＊</span><h2 class="prd-h2">v1.1 변경점</h2></div>
+    <div class="prd-call key">
+      <span class="ico">＊</span>
+      <div>
+        <p><b>‘시청자 콘텐츠 평가’ 스펙아웃</b> → 해당 영역을 <b>‘채널 응원 댓글란’</b>으로 교체. UI는 구현하되 미노출(노출/숨김 토글), 간결한 초안 형태(응원 입력 + 응원 목록).</p>
+        <p>채널 구독 버튼은 <b>구독 1차/2차</b> 동작을 따릅니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="prd-sec">
+    <div class="prd-sec-head"><span class="prd-sec-num">A</span><h2 class="prd-h2">화면 구성</h2></div>
+    <div class="prd-flow">
+      <span class="step">채널 아트 배너</span><span class="ar">→</span>
+      <span class="step">채널 헤더(로고·이름·구독)</span><span class="ar">→</span>
+      <span class="step">발행한 포스트 + 카테고리 필터</span><span class="ar">→</span>
+      <span class="step hl">이 채널의 콘텐츠 평가</span>
+    </div>
+    <p class="prd-p">모든 채널 진입은 통일된 샘플(EBS 다큐 채널)로 연결되며, 채널 페이지 형태가 일관됩니다.</p>
+  </section>
+
+  <section class="prd-sec">
+    <div class="prd-sec-head"><span class="prd-sec-num">B</span><h2 class="prd-h2">Before → After</h2></div>
+    <div class="prd-ba">
+      <div class="prd-ba-col before">
+        <div class="prd-ba-tag"><span class="lbl">v0</span> 채널별 상이</div>
+        <div class="prd-ba-body"><ul>
+          <li>샘플마다 형태가 달라 일관성 없음</li>
+          <li>구독·평가 등 행동 유도 약함</li>
+        </ul></div>
+      </div>
+      <div class="prd-ba-col after">
+        <div class="prd-ba-tag"><span class="lbl">v1</span> 유튜브식 허브</div>
+        <div class="prd-ba-body"><ul>
+          <li><b>채널 아트 배너</b>(콘텐츠 기본 폭 = 유튜브 사이즈) + 헤더(로고·이름·구독)</li>
+          <li>발행 포스트 — <b>홈 최신포스트와 동일한 카드</b> + 카테고리 필터</li>
+          <li><b>이 채널의 콘텐츠 평가</b>(별점·평가 문구) 영역 신설</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prd-sec">
+    <div class="prd-sec-head"><span class="prd-sec-num">C</span><h2 class="prd-h2">기능 명세</h2></div>
+    <div class="prd-spec">
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">채널 아트 배너 <span class="prd-prio must">MUST</span></div>
+        <div class="prd-spec-desc"><p>배너 크기는 콘텐츠 페이지 기본 폭에 맞춘다(유튜브 채널 아트 규격 그대로 활용). 채널 정체성을 시각적으로 전달.</p></div>
+      </div>
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">채널 헤더 · 구독</div>
+        <div class="prd-spec-desc"><p>큰 로고 + 채널명 + 구독 버튼. 구독 버튼은 콘텐츠/홈 카드와 동일 컴포넌트이며, <b>구독 1차/2차 동작을 동일하게 따른다</b> — 1차: 버튼명 ‘뉴스레터 구독’ · 이메일 모달 · ‘구독중’ 상태로 바뀌지 않음 / 2차: 버튼명 ‘구독’ → 클릭 시 ‘구독중’ 전환 + 구독 완료·뉴스레터 연결 제안 모달. 프로토타입 상단의 <b>구독 UI 1차/2차 토글</b>로 즉시 전환해 볼 수 있다.</p>
+          <span class="prd-pillars"><span class="prd-pill retain">리텐션</span><span class="prd-pill login">로그인</span></span>
+        </div>
+      </div>
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">발행한 포스트 + 필터</div>
+        <div class="prd-spec-desc"><p>콘텐츠 박스는 <b>홈 최신 포스트와 동일</b>한 카드 형태. 하단 카테고리 필터 버튼을 유지해 채널 내 탐색을 돕는다.</p>
+          <span class="prd-pillars"><span class="prd-pill cross">연쇄 소비</span></span>
+        </div>
+      </div>
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">이 채널의 콘텐츠 평가 <span class="prd-prio should">SHOULD</span></div>
+        <div class="prd-spec-desc"><p>채널 콘텐츠에 대해 사용자들이 남긴 <b>별점·평가 문구</b>를 모아 보여주는 영역(초안). 콘텐츠 페이지의
+          콘텐츠 평가형 댓글과 데이터 연동된다.</p>
+          <span class="prd-pillars"><span class="prd-pill mypage">MY 의미</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prd-sec">
+    <div class="prd-sec-head"><span class="prd-sec-num">D</span><h2 class="prd-h2">관련 KPI</h2></div>
+    <div class="prd-table-wrap">
+      <table class="prd-table">
+        <thead><tr><th>축</th><th>지표</th><th>측정</th></tr></thead>
+        <tbody>
+          <tr><td><span class="prd-pill retain">리텐션</span></td><td class="kpi-name">채널 구독 전환율</td><td>채널 상세 방문 대비 구독 클릭</td></tr>
+          <tr><td><span class="prd-pill cross">연쇄</span></td><td class="kpi-name">채널 내 콘텐츠 추가 조회 수</td><td>발행 포스트 카드·필터 클릭 후 소비</td></tr>
+          <tr><td><span class="prd-pill mypage">MY</span></td><td class="kpi-name">평가 영역 열람·기여율</td><td>평가 영역 노출·스크롤, 평가 작성 유입</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="prd-pagenav">
+    <a href="02-post.html"><span class="dir">이전</span><div class="ttl">← 02 콘텐츠</div></a>
+    <a class="next" href="04-channels.html"><span class="dir">다음</span><div class="ttl">04 · 전체 채널 →</div></a>
+  </div>
+  <footer class="prd-foot">
+    <span>egloos 리디자인 PRD · 03 채널 상세</span>
+    <span><a href="../01_프로토타입_샘플/egloos v1.1 샘플 (오프라인).html">v1.1 채널 보기</a></span>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>egloos PRD — 02 콘텐츠</title>
+<link rel="stylesheet" href="prd.css" />
+</head>
+<body>
+<header class="prd-top">
+  <div class="prd-top-inner">
+    <a class="prd-brand" href="index.html">egloos<span class="dot">.</span><span class="tag">PRD</span></a>
+    <nav class="prd-topnav">
+      <a href="index.html">개요</a>
+      <a href="01-home.html">홈</a>
+      <a href="02-post.html" class="on">콘텐츠</a>
+      <a href="03-channel.html">채널 상세</a>
+      <a href="04-channels.html">전체 채널</a>
+      <a href="05-search.html">검색·포스트</a>
+      <a href="06-my.html">MY</a>
+      <a href="07-mobile.html">모바일</a>
+      <a href="08-backend.html">개발 정의</a>
+    </nav>
+  </div>
+</header>
+
+<div class="prd-wrap">
+  <section class="prd-hero">
+    <div class="prd-kicker">화면 02 · 콘텐츠(글) 페이지</div>
+    <h1 class="prd-h1">콘텐츠 페이지 — 읽기·전환·다음 행동</h1>
+    <p class="prd-lead">실제 소비가 일어나는 핵심 화면. 읽기 경험 자체를 끌어올리는 동시에, 읽는 동안과 읽은 후 모두에서
+      다음 콘텐츠·구독·기록(찜·평가)으로 이어지도록 설계합니다.</p>
+    <div class="prd-pillars">
+      <span class="prd-pill retain">리텐션</span>
+      <span class="prd-pill cross">연쇄 소비</span>
+      <span class="prd-pill login">로그인 유도</span>
+      <span class="prd-pill mypage">MY 의미</span>
+    </div>
+  </section>
+
+  <section class="prd-sec">
+    <div class="prd-sec-head"><span class="prd-sec-num">＊</span><h2 class="prd-h2">v1.1 변경점</h2></div>
+    <div class="prd-call key">
+      <span class="ico">＊</span>
+      <div>
+        <p><b>별점·반응 스펙아웃</b> — UI는 구현하되 기능 반영 전까진 기존 댓글 사용. 버튼 위 <b>1차/2차 토글</b>(<b>1차=기존 댓글</b>: 반응 불가·본인 댓글만 ⋮ 메뉴로 수정/삭제, 입력 버튼명 ‘남기기’ / <b>2차=별점·키워드</b>: 평가·대댓글·공감).</p>
+        <p><b>스티키 목차 제거</b> → 우측 <b>세로형 진행바</b>로 대체. 진행바는 <b>콘텐츠 영역 우측에 밀착</b>, 높이는 <b>GNB 끝~푸터 시작 구간</b>을 가득 채우고, 진행률에 따라 <b>색상이 단계적으로 변화</b>(연하늘→이글루스 로고 블루, 그라데이션 없이 경계 명확). 진행바 안에 <b>구독(메일)·공유·찜</b> 버튼(중간)과 <b>맨 위로</b> 버튼(하단)을 내장. 진행률%·남은시간 표기는 제거. 채널명 아래 <b>채널 소개 제거</b>, <b>변환 기준(포맷·글뼈대·문체·독자 레벨) 제거</b>. <b>‘이 글과 비슷한 포스트’와 푸터 사이 여백 축소</b>.</p>
+        <p><b>읽기시간 · 카테고리 · 작성시간</b>을 제목 밑 <b>한 줄·가운데</b>로 정리. 구독 버튼 1차/2차 동작. 해시태그 <b>검색 이동 제거</b>(비클릭). M2T 썸네일은 항상 유튜브 비율 + 정보 표기 불가.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="prd-sec">
+    <div class="prd-sec-head"><span class="prd-sec-num">A</span><h2 class="prd-h2">화면 구성(위→아래)</h2></div>
+    <div class="prd-flow">
+      <span class="step">채널 헤더 + 구독</span><span class="ar">→</span>
+      <span class="step">읽기시간·AI옵션</span><span class="ar">→</span>
+      <span class="step hl">AI 요약 바</span><span class="ar">→</span>
+      <span class="step">KEYPOINT</span><span class="ar">→</span>
+      <span class="step">본문·이미지</span><span class="ar">→</span>
+      <span class="step">원본 영상</span><span class="ar">→</span>
+      <span class="step">FAQ</span><span class="ar">→</span>
+      <span class="step">태그</span><span class="ar">→</span>
+      <span class="step hl">콘텐츠 평가형 댓글</span>
+    </div>
+    <p class="prd-p">우측에는 <b>세로형 진행바</b>(데스크톱, 구독·공유·찜·맨위로 내장), 우하단에는 <b>찜·맨위로</b> 플로팅 버튼(모바일·태블릿)이 상주합니다.</p>
+  </section>
+
+  <section class="prd-sec">
+    <div class="prd-sec-head"><span class="prd-sec-num">B</span><h2 class="prd-h2">Before → After</h2></div>
+    <div class="prd-ba">
+      <div class="prd-ba-col before">
+        <div class="prd-ba-tag"><span class="lbl">v0</span> 단순 글 보기</div>
+        <div class="prd-ba-body"><ul>
+          <li>상단 채널 이미지 · 카테고리 · 제목 · 채널 한 줄</li>
+          <li>본문 + 일반 댓글</li>
+          <li>읽기 보조·다음 행동 동선 빈약</li>
+        </ul></div>
+      </div>
+      <div class="prd-ba-col after">
+        <div class="prd-ba-tag"><span class="lbl">v1</span> 읽기 + 전환 허브</div>
+        <div class="prd-ba-body"><ul>
+          <li>채널 헤더(<b>큰 로고+채널명+구독</b>) · 읽기시간·<b>AI 변환 옵션</b></li>
+          <li><b>AI 요약 바</b> · <b>KEYPOINT</b> · 본문 이미지</li>
+          <li><b>세로형 진행바</b>(구독·공유·찜·맨위로) · <b>FAQ 아코디언</b></li>
+          <li>태그→검색 · <b>콘텐츠 평가형 댓글</b> · <b>찜</b> 플로팅</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 상단 -->
+  <section class="prd-sec">
+    <div class="prd-sec-head"><span class="prd-sec-num">C</span><h2 class="prd-h2">상단 — 채널 헤더 · 메타 · AI</h2></div>
+    <div class="prd-spec">
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">채널 헤더 <span class="prd-prio must">MUST</span></div>
+        <div class="prd-spec-desc"><p>최상단 채널 이미지를 제거하고, <b>큰 채널 로고 + 채널명 + 구독 버튼</b>(채널 상세 페이지와 동일 형태)을 배치한다.
+          구독 버튼 라벨은 <code>+ 구독</code> / 구독 시 <code>구독중</code>. 채널명은 채널 상세로 이동.</p>
+          <span class="prd-pillars"><span class="prd-pill retain">리텐션</span><span class="prd-pill login">로그인</span></span>
+        </div>
+      </div>
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">읽기 시간 + AI 변환 옵션</div>
+        <div class="prd-spec-desc"><p>제목 아래 한 줄: <code>🕐 N분 읽기 (영역 태그)</code> + <b>AI 변환 옵션</b>(포맷/글뼈대/문체/독자 레벨 중 적용된 값).
+          작성 시간은 제목 영역 우측 하단에 표기.</p></div>
+      </div>
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">AI 요약 바</div>
+        <div class="prd-spec-desc"><p>"AI로 요약하기" — ChatGPT·Claude·Grok·Gemini·Perplexity로 현재 글 제목 기반 요약 쿼리를 전달(새 탭).
+          외부 도구를 통한 재소비를 지원한다.</p>
+          <span class="prd-pillars"><span class="prd-pill cross">연쇄 소비</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 읽기 보조 -->
+  <section class="prd-sec">
+    <div class="prd-sec-head"><span class="prd-sec-num">D</span><h2 class="prd-h2">읽기 보조 — KEYPOINT · 세로형 진행바 · FAQ</h2></div>
+    <div class="prd-pillars"><span class="prd-pill retain">리텐션</span><span class="prd-pill cross">연쇄 소비</span></div>
+    <div class="prd-spec">
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">세로형 진행바 (PC) <span class="prd-prio must">MUST</span></div>
+        <div class="prd-spec-desc">
+          <p>스티키 목차를 제거하고 <b>콘텐츠 영역 우측에 밀착한 세로형 진행바</b>로 대체한다. 높이는 <b>GNB가 끝나는 지점부터 푸터 시작 직전까지</b> — 스크롤로 푸터가 들어오면 푸터 위에서 멈춘다.</p>
+          <p>진행 표시: 위에서부터 스크롤 진행률만큼 채워지며, <b>진행률에 따라 색상이 단계적으로 변화</b>한다(연하늘 → 이글루스 로고 블루, 그라데이션 없이 경계 명확). FAQ 영역까지 포함해 진행률을 계산한다. 진행률%·남은시간 텍스트 표기는 제거.</p>
+          <p>내장 컨트롤: 진행바 <b>중간</b>에 <b>구독(메일)·공유·찜</b> 버튼, <b>하단</b>에 <b>맨 위로</b> 버튼을 둔다. 데스크톱 포스트 상세에서는 우하단 플로팅 버튼을 노출하지 않는다.</p>
+        </div>
+      </div>
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">목차 (모바일)</div>
+        <div class="prd-spec-desc"><p>문장형 소제목이 화면을 가리므로 텍스트 목차는 스티키에서 제외. 화면 최상단 <b>2px 진행 바</b>만 상시,
+          본문 시작부에 펼침형 <b>전체 목차 박스(static)</b> 제공.</p></div>
+      </div>
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">FAQ 아코디언 <span class="prd-prio should">SHOULD</span></div>
+        <div class="prd-spec-desc"><p>본문 하단 FAQ. <b>v1은 아코디언</b>(기본 접힘, 클릭 시 펼침·셰브론 회전)으로 제공한다. (v0는 정적 노출)</p></div>
+      </div>
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">영상 바로보기 → 원본 영상</div>
+        <div class="prd-spec-desc"><p>본문의 "영상 바로보기" 클릭 시 하단 <b>원본 영상 보기</b> 영역으로 스크롤 이동. 모바일에서는
+          "영상 바로보기"와 "전체 목차" 사이 적절한 여백을 둔다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 다음 행동 -->
+  <section class="prd-sec">
+    <div class="prd-sec-head"><span class="prd-sec-num">E</span><h2 class="prd-h2">다음 행동 — 태그 · 찜 · 콘텐츠 평가</h2></div>
+    <div class="prd-spec">
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">본문 하단 태그 → 검색</div>
+        <div class="prd-spec-desc"><p>태그 클릭 시 해당 쿼리의 <a href="05-search.html">검색 결과</a>로 이동. 콘텐츠 간 횡적 이동을 만든다.</p>
+          <span class="prd-pillars"><span class="prd-pill cross">연쇄 소비</span></span>
+        </div>
+      </div>
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">찜 플로팅 버튼</div>
+        <div class="prd-spec-desc"><p>우하단 맨위로 버튼 위에 <b>찜(북마크 아이콘)</b> 버튼 상주(콘텐츠 페이지 한정). 좋아요(하트)와 구분되는
+          <b>저장 의미의 북마크</b> 아이콘·브랜드 퍼플 활성색. MY 보관함에 누적.</p>
+          <span class="prd-pillars"><span class="prd-pill mypage">MY 의미</span><span class="prd-pill retain">리텐션</span></span>
+        </div>
+      </div>
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">콘텐츠 댓글 — 1차/2차 <span class="prd-prio must">MUST</span></div>
+        <div class="prd-spec-desc">
+          <p>버튼 위 <b>1차/2차 토글</b>로 두 버전을 전환한다. <b>기능 반영 전까지는 1차(기존 댓글)를 사용</b>한다.</p>
+          <ul>
+            <li><b>1차 — 기존 댓글(현재 노출)</b>: 작성자 아바타 + 이름 + 작성시간 + 본문만 노출하는 <b>단순 댓글</b>. <b>공감·대댓글 등 반응 기능 없음</b>(읽기 전용). 본인이 쓴 댓글에는 <b>‘내 댓글’ 배지</b>와 우측 <b>⋮ 메뉴(수정하기·삭제하기)</b>가 붙어 본인만 수정·삭제할 수 있다. 입력창은 아바타 + ‘댓글을 남겨보세요’ + <b>‘남기기’</b> 버튼.</li>
+            <li><b>2차 — 별점·키워드 평가(기능 반영 후)</b>: 댓글이 콘텐츠 평가를 겸한다. <b>평가 키워드 칩 + 별점</b> 모두 선택 사항(작성 부담 ↓), 사용자 <b>평균 별점을 영역 상단에 노출</b>, 각 댓글에 <b>대댓글·공감</b> 제공.</li>
+          </ul>
+          <span class="prd-pillars"><span class="prd-pill mypage">MY 의미</span><span class="prd-pill retain">리텐션</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="prd-call key">
+      <span class="ico">★</span>
+      <div><span class="ttl">설계 의도</span>
+        <p>평가·찜·구독은 모두 <b>MY 페이지로 흘러드는 활동 데이터</b>다. 콘텐츠 페이지에서의 가벼운 행동이
+          개인의 기록으로 쌓여 재방문 동기가 된다.</p></div>
+    </div>
+  </section>
+
+  <section class="prd-sec">
+    <div class="prd-sec-head"><span class="prd-sec-num">F</span><h2 class="prd-h2">관련 KPI</h2></div>
+    <div class="prd-table-wrap">
+      <table class="prd-table">
+        <thead><tr><th>축</th><th>지표</th><th>측정</th></tr></thead>
+        <tbody>
+          <tr><td><span class="prd-pill retain">리텐션</span></td><td class="kpi-name">구독 전환율 · 찜 발생률 · 완독률</td><td>콘텐츠 내 구독/찜 클릭, 스크롤 100% 도달</td></tr>
+          <tr><td><span class="prd-pill cross">연쇄</span></td><td class="kpi-name">태그·AI요약·관련 콘텐츠 CTR</td><td>본문 하단 행동별 다음 콘텐츠 이동</td></tr>
+          <tr><td><span class="prd-pill mypage">MY</span></td><td class="kpi-name">평가/댓글 작성률 · 평균 별점 응답률</td><td>키워드/별점 선택 비율, 댓글·대댓글·공감 수</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="prd-pagenav">
+    <a href="01-home.html"><span class="dir">이전</span><div class="ttl">← 01 홈</div></a>
+    <a class="next" href="03-channel.html"><span class="dir">다음</span><div class="ttl">03 · 채널 상세 →</div></a>
+  </div>
+  <footer class="prd-foot">
+    <span>egloos 리디자인 PRD · 02 콘텐츠</span>
+    <span><a href="../01_프로토타입_샘플/egloos v1.1 샘플 (오프라인).html">v1.1 콘텐츠 보기</a></span>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>egloos PRD — 01 홈</title>
+<link rel="stylesheet" href="prd.css" />
+</head>
+<body>
+<header class="prd-top">
+  <div class="prd-top-inner">
+    <a class="prd-brand" href="index.html">egloos<span class="dot">.</span><span class="tag">PRD</span></a>
+    <nav class="prd-topnav">
+      <a href="index.html">개요</a>
+      <a href="01-home.html" class="on">홈</a>
+      <a href="02-post.html">콘텐츠</a>
+      <a href="03-channel.html">채널 상세</a>
+      <a href="04-channels.html">전체 채널</a>
+      <a href="05-search.html">검색·포스트</a>
+      <a href="06-my.html">MY</a>
+      <a href="07-mobile.html">모바일</a>
+      <a href="08-backend.html">개발 정의</a>
+    </nav>
+  </div>
+</header>
+
+<div class="prd-wrap">
+  <section class="prd-hero">
+    <div class="prd-kicker">화면 01 · 홈</div>
+    <h1 class="prd-h1">홈 — 발견과 개인화의 출발점</h1>
+    <p class="prd-lead">방문자에게 "지금 읽을 것"을 제안하고, 로그인 사용자에게는 "나를 위한 피드"를 보여주는 진입 화면.
+      비로그인 사용자에게는 개인화의 가치를 미리 보여줘 로그인을 유도합니다.</p>
+    <div class="prd-pillars">
+      <span class="prd-pill retain">리텐션</span>
+      <span class="prd-pill cross">연쇄 소비</span>
+      <span class="prd-pill login">로그인 유도</span>
+    </div>
+  </section>
+
+  <!-- 개요 -->
+  <section class="prd-sec">
+    <div class="prd-sec-head"><span class="prd-sec-num">＊</span><h2 class="prd-h2">v1.1 변경점</h2></div>
+    <div class="prd-call key">
+      <span class="ico">＊</span>
+      <div>
+        <p>구독 동선이 <b>1차/2차</b>로 분기됩니다(1차: ‘뉴스레터 구독’·상태 변화 없음 / 2차: ‘구독’→‘구독중’ + 뉴스레터 연결 제안). 홈은 별도 스펙아웃 없음.</p>
+        <p>GNB <b>M2T 파트너 모집</b>은 노출 필수이되 일반 메뉴와 <b>구분(위치 이동/스타일 분리)</b> — 계정 바텀시트 안에도 함께 노출.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="prd-sec">
+    <div class="prd-sec-head"><span class="prd-sec-num">A</span><h2 class="prd-h2">화면 구성</h2></div>
+    <div class="prd-flow">
+      <span class="step">① 이번주 인기글</span><span class="ar">→</span>
+      <span class="step hl">② MyPick (개인화·로그인 유도)</span><span class="ar">→</span>
+      <span class="step">③ 최신 포스트</span><span class="ar">→</span>
+      <span class="step">④ 모든 포스트</span>
+    </div>
+    <p class="prd-p">v0의 단순 시간순 목록을 4개 모듈로 재편했습니다. 가장 큰 변화는 인기글·최신 사이에 신설된
+      <b>MyPick</b>으로, 개인화 피드와 로그인 전환을 동시에 담당합니다.</p>
+  </section>
+
+  <!-- Before After -->
+  <section class="prd-sec">
+    <div class="prd-sec-head"><span class="prd-sec-num">B</span><h2 class="prd-h2">Before → After</h2></div>
+    <div class="prd-ba">
+      <div class="prd-ba-col before">
+        <div class="prd-ba-tag"><span class="lbl">v0</span> 블로그 인덱스</div>
+        <div class="prd-ba-body"><ul>
+          <li>이번주 인기글 — 정적 카드, 제목 말줄임</li>
+          <li>최신 글 — 세로 리스트(텍스트 중심)</li>
+          <li>모든 포스트 — 가로 리스트 행</li>
+          <li>개인화·로그인 동기 <b>없음</b></li>
+        </ul></div>
+      </div>
+      <div class="prd-ba-col after">
+        <div class="prd-ba-tag"><span class="lbl">v1</span> 발견형 홈</div>
+        <div class="prd-ba-body"><ul>
+          <li>이번주 인기글 — <b>제목 전체 노출</b> + 썸네일 <b>페이지 넘김 효과</b></li>
+          <li><b>MyPick 신설</b> — 구독 피드·관심분야, 비로그인 시 로그인 유도</li>
+          <li>최신 포스트 — 카드 그리드 + 카테고리 필터</li>
+          <li>모든 포스트 — 카드 그리드(썸네일 상단 + M2T/아티클 배지)</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. 이번주 인기글 -->
+  <section class="prd-sec">
+    <div class="prd-sec-head"><span class="prd-sec-num">C</span><h2 class="prd-h2">① 이번주 인기글</h2></div>
+    <div class="prd-pillars"><span class="prd-pill cross">연쇄 소비</span></div>
+    <div class="prd-spec">
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">데이터 출처<span class="sub">기존 영역 유지</span></div>
+        <div class="prd-spec-desc"><p>기존 이번주 인기글 데이터를 그대로 사용한다. 신규 데이터 적재 없음.</p></div>
+      </div>
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">제목 전체 노출 <span class="prd-prio must">MUST</span></div>
+        <div class="prd-spec-desc"><p>v0는 제목을 말줄임 처리했으나, v1은 <b>모든 후보 콘텐츠의 제목을 처음부터 끝까지 노출</b>한다.
+          사용자가 한눈에 선택지를 비교·판단할 수 있게 하여 클릭 결정을 돕는다. (사용자 요청 기준)</p></div>
+      </div>
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">썸네일 페이지 넘김 효과 <span class="prd-prio should">SHOULD</span></div>
+        <div class="prd-spec-desc">
+          <p>대표 썸네일에 <b>책장을 넘기는 듯한 전환 모션</b>을 적용해 "지식 콘텐츠"라는 정체성을 시각적으로 녹인다.
+            구체 모션은 예시와 동일할 필요 없음 — 정적 슬라이드 교체가 아닌, 넘김/플립 계열의 전환이면 된다.</p>
+          <p class="prd-note">목록 항목에 호버/선택 시 우측 대표 썸네일이 해당 글로 전환된다.</p>
+        </div>
+      </div>
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">모바일 대응 <span class="prd-prio must">MUST</span></div>
+        <div class="prd-spec-desc"><p>모바일에서는 <b>하나의 콘텐츠에 집중</b>하도록 압축한다. 가로 스크롤 캐러셀로 한 번에 1개(다음 카드 살짝 보임)
+          노출하며, 본문 발췌는 생략한다. 기존 모바일 경험과 크게 다르지 않은 형태를 유지한다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. MyPick -->
+  <section class="prd-sec">
+    <div class="prd-sec-head"><span class="prd-sec-num">D</span><h2 class="prd-h2">② MyPick — 개인화 · 로그인 유도</h2></div>
+    <div class="prd-pillars"><span class="prd-pill login">로그인 유도</span><span class="prd-pill retain">리텐션</span><span class="prd-pill cross">연쇄 소비</span></div>
+    <p class="prd-p">인기글과 최신 사이에 위치한 신설 모듈. 로그인 사용자에게는 구독 채널·관심 분야 기반 피드를,
+      비로그인 사용자에게는 그 가치를 미리 보여주며 로그인을 유도한다.</p>
+
+    <h3 class="prd-h3">상태별 동작</h3>
+    <div class="prd-spec">
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">비로그인 — 로그인 유도 바</div>
+        <div class="prd-spec-desc">
+          <p>"로그인으로 내 관심 콘텐츠 모아보기" <b>바(bar) 형태</b>의 CTA를 노출한다.</p>
+          <p><b>운영 동작:</b> 바 클릭 시 <b>로그인 페이지로 이동</b>한다.</p>
+          <p class="prd-note">현재 프로토타입에서 클릭 시 하위 영역이 펼쳐지는 것은, 펼쳐졌을 때의 UI를 보여주기 위한 <b>데모용 동작</b>일 뿐 실제 사양이 아니다.</p>
+        </div>
+      </div>
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">로그인 — 구독 채널 최신글</div>
+        <div class="prd-spec-desc"><p>우측 영역. 구독 채널의 최신 글을 카테고리 칩(구독 없음 / 구독1 / 구독2 …) 형태로 필터해 보여준다.
+          구독이 없으면 구독 유도 문구와 함께 <a href="04-channels.html">전체 채널</a> 이동 버튼을 노출한다.</p></div>
+      </div>
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">로그인 — 내 관심 분야</div>
+        <div class="prd-spec-desc"><p>좌측 영역. 최근 많이 읽은 태그 기준으로 추천(ⓘ 툴팁 안내). 태그 칩 선택 시 해당 콘텐츠 목록을
+          썸네일 없이 표기하고 세로 스크롤로 더 본다.</p></div>
+      </div>
+    </div>
+
+    <div class="prd-call be">
+      <span class="ico">!</span>
+      <div>
+        <span class="ttl">BE 검토 — 개인화 준비 전 완전 비노출</span>
+        <p>관심분야·구독 피드 등 <b>개인화 BE가 구현되기 전까지 MyPick 영역 전체를 노출하지 않는다</b>(비로그인 로그인 유도 바 포함).
+          피처플래그로 일괄 on/off 제어하며, 준비 완료 후 활성화한다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3,4 -->
+  <section class="prd-sec">
+    <div class="prd-sec-head"><span class="prd-sec-num">E</span><h2 class="prd-h2">③ 최신 포스트 · ④ 모든 포스트</h2></div>
+    <div class="prd-pillars"><span class="prd-pill cross">연쇄 소비</span></div>
+    <div class="prd-spec">
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">카드 그리드</div>
+        <div class="prd-spec-desc"><p>리스트(v0)에서 <b>카드 그리드</b>로 전환(데스크톱 3열 → 태블릿 2열 → 모바일 1열). 카드 구성은
+          썸네일 상단 → <b>M2T/아티클 구분 배지</b> → 제목 → 채널·날짜. 읽기 소요 시간을 함께 표기한다.</p></div>
+      </div>
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">카테고리 필터</div>
+        <div class="prd-spec-desc"><p>상단 카테고리 탭으로 즉시 필터링한다. 신규 카테고리에는 점(dot) 인디케이터를 표기할 수 있다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KPI -->
+  <section class="prd-sec">
+    <div class="prd-sec-head"><span class="prd-sec-num">F</span><h2 class="prd-h2">관련 KPI</h2></div>
+    <div class="prd-table-wrap">
+      <table class="prd-table">
+        <thead><tr><th>축</th><th>지표</th><th>측정</th></tr></thead>
+        <tbody>
+          <tr><td><span class="prd-pill login">로그인</span></td><td class="kpi-name">MyPick 로그인 CTA CTR · 전환율</td><td>바 노출 대비 클릭, 클릭→로그인 완료 퍼널</td></tr>
+          <tr><td><span class="prd-pill cross">연쇄</span></td><td class="kpi-name">홈→콘텐츠 진입률, 인기글 카드 CTR</td><td>모듈별 클릭 분해, 제목 전체노출 전후 A/B</td></tr>
+          <tr><td><span class="prd-pill retain">리텐션</span></td><td class="kpi-name">구독 피드 클릭률, 재방문 중 홈 경유율</td><td>구독 보유 사용자의 MyPick 인게이지먼트</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="prd-pagenav">
+    <a href="index.html"><span class="dir">이전</span><div class="ttl">← 개요</div></a>
+    <a class="next" href="02-post.html"><span class="dir">다음</span><div class="ttl">02 · 콘텐츠 →</div></a>
+  </div>
+  <footer class="prd-foot">
+    <span>egloos 리디자인 PRD · 01 홈</span>
+    <span><a href="../01_프로토타입_샘플/egloos v1.1 샘플 (오프라인).html">v1.1 홈 보기</a></span>
+  </footer>
+</div>
+</body>
+</html>

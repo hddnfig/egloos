@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>egloos v1.1 · 외부 협력사 전달 패키지</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root{
+    --ink-900:#15171C; --ink-700:#3B404A; --ink-500:#6B7280; --ink-400:#8A909B;
+    --line:#E7E9ED; --soft:#F6F7F9; --blue:#378AFF; --blue-700:#1F62C9; --blue-50:#E9F1FF;
+    --amber:#E08A2B; --green:#1F9D6B;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;}
+  body{
+    font-family:"Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif;
+    color:var(--ink-900); background:var(--soft);
+    -webkit-font-smoothing:antialiased; line-height:1.6;
+  }
+  .wrap{ max-width:880px; margin:0 auto; padding:72px 24px 96px; }
+
+  .brand{ display:flex; align-items:center; gap:10px; font-size:22px; font-weight:800; letter-spacing:-.4px; color:var(--blue); }
+  .brand .dot{ color:var(--ink-900); }
+  .brand .tag{ font-size:12px; font-weight:700; color:var(--ink-400); background:#fff; border:1px solid var(--line);
+    padding:3px 8px; border-radius:999px; letter-spacing:.3px; white-space:nowrap; }
+
+  .kicker{ margin:40px 0 0; font-size:14px; font-weight:700; letter-spacing:.4px; color:var(--blue-700); text-transform:uppercase; }
+  h1{ margin:10px 0 0; font-size:40px; line-height:1.18; font-weight:800; letter-spacing:-1.2px; text-wrap:balance; }
+  h1 em{ font-style:normal; color:var(--blue); }
+  .lead{ margin:18px 0 0; font-size:17px; color:var(--ink-500); max-width:62ch; }
+  .meta{ margin:22px 0 0; display:flex; flex-wrap:wrap; gap:8px 10px; font-size:13px; color:var(--ink-500); }
+  .meta b{ color:var(--ink-700); }
+  .meta .chip{ background:#fff; border:1px solid var(--line); border-radius:999px; padding:5px 12px; }
+
+  .cards{ margin:40px 0 0; display:grid; gap:14px; }
+  .card{ display:grid; grid-template-columns:54px 1fr auto; align-items:center; gap:18px;
+    background:#fff; border:1px solid var(--line); border-radius:16px; padding:22px 24px;
+    text-decoration:none; color:inherit; transition:border-color .15s, transform .15s, box-shadow .15s; }
+  .card:hover{ border-color:var(--blue); transform:translateY(-2px); box-shadow:0 10px 30px -16px rgba(31,98,201,.45); }
+  .card .no{ width:54px; height:54px; border-radius:14px; background:var(--blue-50); color:var(--blue-700);
+    display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:800; }
+  .card .t{ font-size:19px; font-weight:800; letter-spacing:-.3px; }
+  .card .d{ margin-top:3px; font-size:14px; color:var(--ink-500); }
+  .card .go{ font-size:14px; font-weight:700; color:var(--blue-700); white-space:nowrap; }
+
+  .note{ margin:34px 0 0; background:#fff; border:1px solid var(--line); border-left:3px solid var(--amber);
+    border-radius:12px; padding:18px 20px; font-size:14px; color:var(--ink-700); }
+  .note b{ color:var(--ink-900); }
+  .note ul{ margin:10px 0 0; padding-left:18px; }
+  .note li{ margin:4px 0; }
+
+  .foot{ margin:48px 0 0; padding-top:18px; border-top:1px solid var(--line);
+    font-size:13px; color:var(--ink-400); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">egloos<span class="dot">.</span><span class="tag">v1.1 전달 패키지</span></div>
+
+  <div class="kicker">External Handoff · 외부 협력사 전달</div>
+  <h1>egloos v1.1 UX/UI 개편<br /><em>샘플 · 기획 · 요구정의</em> 전달본</h1>
+  <p class="lead">아래 네 가지 산출물로 구성됩니다. 프로토타입 샘플은 인터넷 연결 없이도 열람 가능한 단일 HTML 파일로 동봉했으며,
+    PRD·요구정의서·구조 정의서는 폴더 내 HTML을 브라우저로 바로 여시면 됩니다.</p>
+  <div class="meta">
+    <span class="chip">문서 버전 <b>v1.1</b></span>
+    <span class="chip">최종 갱신 <b>2026.06</b></span>
+    <span class="chip">권장 브라우저 <b>Chrome · Edge</b></span>
+  </div>
+
+  <div class="cards">
+    <a class="card" href="01_프로토타입_샘플/egloos v1.1 샘플 (오프라인).html">
+      <div class="no">01</div>
+      <div>
+        <div class="t">프로토타입 샘플 (오프라인)</div>
+        <div class="d">v1.1 디자인·인터랙션이 적용된 동작 가능한 화면. 단일 파일 — 더블클릭으로 바로 실행.</div>
+      </div>
+      <div class="go">열기 →</div>
+    </a>
+
+    <a class="card" href="02_PRD/index.html">
+      <div class="no">02</div>
+      <div>
+        <div class="t">PRD · 기획서</div>
+        <div class="d">화면별 Before→After 변경 명세 · 기능/인터랙션 · BE 검토 항목 · KPI. (개요 페이지부터 시작)</div>
+      </div>
+      <div class="go">열기 →</div>
+    </a>
+
+    <a class="card" href="03_요구정의서/egloos v1.1 요구정의서.html">
+      <div class="no">03</div>
+      <div>
+        <div class="t">요구정의서 (덱)</div>
+        <div class="d">프로젝트 목표·정보구조·작업 범위·산출물·일정. 좌우 방향키로 슬라이드 이동.</div>
+      </div>
+      <div class="go">열기 →</div>
+    </a>
+
+    <a class="card" href="04_영역·필수정보_구조정의서/이글루스 영역·필수정보 구조 정의서 (v1.1).html">
+      <div class="no">04</div>
+      <div>
+        <div class="t">영역·필수정보 구조 정의서</div>
+        <div class="d">화면별 영역 구성과 각 영역에 들어가야 할 필수 정보(데이터 항목) 정의. v1.1 기준.</div>
+      </div>
+      <div class="go">열기 →</div>
+    </a>
+  </div>
+
+  <div class="note">
+    <b>열람 안내</b>
+    <ul>
+      <li><b>01 프로토타입 샘플</b>은 인터넷 없이도 모든 화면이 동작합니다.</li>
+      <li><b>02 PRD</b>·<b>03 요구정의서</b>는 웹폰트(Pretendard)를 온라인에서 불러옵니다. 오프라인 시 시스템 기본 글꼴로 대체 표시됩니다.</li>
+      <li>폴더 구조와 파일명은 유지한 채로 열어 주세요. (상호 링크가 상대경로 기준입니다.)</li>
+    </ul>
+  </div>
+
+  <div class="foot">
+    <span>egloos v1.1 · 외부 협력사 전달 패키지</span>
+    <span>AIGC 사업실</span>
+  </div>
+</div>
+</body>
+</html>

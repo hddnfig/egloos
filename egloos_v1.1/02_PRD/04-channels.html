@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>egloos PRD — 04 전체 채널</title>
+<link rel="stylesheet" href="prd.css" />
+</head>
+<body>
+<header class="prd-top">
+  <div class="prd-top-inner">
+    <a class="prd-brand" href="index.html">egloos<span class="dot">.</span><span class="tag">PRD</span></a>
+    <nav class="prd-topnav">
+      <a href="index.html">개요</a>
+      <a href="01-home.html">홈</a>
+      <a href="02-post.html">콘텐츠</a>
+      <a href="03-channel.html">채널 상세</a>
+      <a href="04-channels.html" class="on">전체 채널</a>
+      <a href="05-search.html">검색·포스트</a>
+      <a href="06-my.html">MY</a>
+      <a href="07-mobile.html">모바일</a>
+      <a href="08-backend.html">개발 정의</a>
+    </nav>
+  </div>
+</header>
+
+<div class="prd-wrap">
+  <section class="prd-hero">
+    <div class="prd-kicker">화면 04 · 전체 채널</div>
+    <h1 class="prd-h1">전체 채널 — 채널 탐색과 구독의 관문</h1>
+    <p class="prd-lead">콘텐츠 유형(M2T/아티클)과 카테고리로 채널을 좁혀 찾고, 카드에서 바로 구독하도록 설계.
+      구독 데이터가 적은 초기에는 조회수(PV) 기반 인기순으로 신뢰를 보완합니다.</p>
+    <div class="prd-pillars">
+      <span class="prd-pill retain">리텐션</span>
+      <span class="prd-pill login">로그인 유도</span>
+    </div>
+  </section>
+
+  <section class="prd-sec">
+    <div class="prd-sec-head"><span class="prd-sec-num">＊</span><h2 class="prd-h2">v1.1 변경점</h2></div>
+    <div class="prd-call key">
+      <span class="ico">＊</span>
+      <div>
+        <p><b>페이지 타이틀(‘전체 채널’)·소개 문구 제거</b> · <b>필터 기능 제거</b>(타입·분야 2단 필터) · 상단 <b>띠배너(제휴 문의 버튼 영역) 제거</b> — 정렬 바부터 시작.</p>
+        <p>채널 카드의 <b>누적 조회수(PV) → 유튜브 구독자 수</b>(유튜브 아이콘)로 표기. <b>인기순 = 유튜브 구독자 수 순서</b> 정렬. 카드 구독은 1차/2차 동작.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="prd-sec">
+    <div class="prd-sec-head"><span class="prd-sec-num">A</span><h2 class="prd-h2">Before → After</h2></div>
+    <div class="prd-ba">
+      <div class="prd-ba-col before">
+        <div class="prd-ba-tag"><span class="lbl">v0</span> 단순 카드 목록</div>
+        <div class="prd-ba-body"><ul>
+          <li>필터·정렬 없는 평면 목록</li>
+          <li>채널 유형 구분 약함, 구독 동선 없음</li>
+        </ul></div>
+      </div>
+      <div class="prd-ba-col after">
+        <div class="prd-ba-tag"><span class="lbl">v1</span> 탐색형 디렉터리</div>
+        <div class="prd-ba-body"><ul>
+          <li><b>2단 필터</b> (M2T/아티클 + 카테고리 11종)</li>
+          <li><b>M2T 깃발</b> 배지(카드 좌상단) · <b>PV 인기순/가나다순</b> 정렬</li>
+          <li>카드에 <b>구독 버튼</b> · 큰 로고 · 설명 가독성 강화</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prd-sec">
+    <div class="prd-sec-head"><span class="prd-sec-num">B</span><h2 class="prd-h2">기능 명세</h2></div>
+    <div class="prd-spec">
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">페이지 헤더 제거 <span class="prd-prio must">MUST</span></div>
+        <div class="prd-spec-desc"><p>v1.1에서 <b>페이지 타이틀(‘전체 채널’)과 소개 문구</b>를 제거하고, 상단 띠배너·필터 없이 <b>정렬 바부터 시작</b>한다.</p></div>
+      </div>
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">2단 필터 <span class="prd-prio must">MUST</span></div>
+        <div class="prd-spec-desc">
+          <p>1단: <code>M2T</code> / <code>ARTICLE(아티클)</code></p>
+          <p>2단: 전체 · 경제 · 시사 · 테크 · 인문 · 여행 · 라이프 · 푸드 · 자동차 · 연예 · 기타</p>
+          <p class="prd-note">시각적으로 두 단을 명확히 구분(세그먼트/구분선)해 위계를 드러낸다.</p>
+        </div>
+      </div>
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">M2T 깃발 배지</div>
+        <div class="prd-spec-desc"><p>M2T 채널은 카드 <b>좌상단 깃발 배지</b>로 표기(카드 밖으로 살짝 돌출). 아티클 채널에는 배지 없음.
+          기준은 채널의 M2T 속성 플래그.</p></div>
+      </div>
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">정렬 — PV 인기순 / 가나다순</div>
+        <div class="prd-spec-desc"><p>구독 기능이 없거나 수치가 적은 초기에는 <b>눈(👁) 아이콘 + PV 기준 인기순</b>을 기본 제공. 가나다순 토글 함께.
+          포스팅 수 표기는 유지.</p>
+          <span class="prd-pillars"><span class="prd-pill cross">연쇄 소비</span></span>
+        </div>
+      </div>
+      <div class="prd-spec-item">
+        <div class="prd-spec-term">카드 구독 버튼</div>
+        <div class="prd-spec-desc"><p>홈 채널 카드의 구독 버튼을 각 카드에 적용. 목록에서 이탈 없이 즉시 구독. 카드 한 줄에 3개 유지(구독 버튼은 세로로 추가).</p>
+          <span class="prd-pillars"><span class="prd-pill retain">리텐션</span><span class="prd-pill login">로그인</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="prd-call be">
+      <span class="ico">!</span>
+      <div><span class="ttl">BE 검토 — 정렬 기준 전환</span>
+        <p>구독 수가 충분히 쌓이면 인기순 기준을 PV→구독 수로 전환할지 정책 필요. PV 집계 주기도 함께 확정.</p></div>
+    </div>
+  </section>
+
+  <section class="prd-sec">
+    <div class="prd-sec-head"><span class="prd-sec-num">C</span><h2 class="prd-h2">관련 KPI</h2></div>
+    <div class="prd-table-wrap">
+      <table class="prd-table">
+        <thead><tr><th>축</th><th>지표</th><th>측정</th></tr></thead>
+        <tbody>
+          <tr><td><span class="prd-pill retain">리텐션</span></td><td class="kpi-name">목록→구독 전환율</td><td>카드 구독 클릭 / 채널 노출</td></tr>
+          <tr><td><span class="prd-pill cross">연쇄</span></td><td class="kpi-name">필터 사용률 · 채널 상세 진입률</td><td>2단 필터 인터랙션, 카드→채널 이동</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="prd-pagenav">
+    <a href="03-channel.html"><span class="dir">이전</span><div class="ttl">← 03 채널 상세</div></a>
+    <a class="next" href="05-search.html"><span class="dir">다음</span><div class="ttl">05 · 검색·포스트 →</div></a>
+  </div>
+  <footer class="prd-foot">
+    <span>egloos 리디자인 PRD · 04 전체 채널</span>
+    <span><a href="../01_프로토타입_샘플/egloos v1.1 샘플 (오프라인).html">v1.1 전체 채널 보기</a></span>
+  </footer>
+</div>
+</body>
+</html>
