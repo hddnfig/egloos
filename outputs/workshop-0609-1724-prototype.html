@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>egloos 워크샵 준비 프로토타입</title>
+<style>
+:root {
+  --blue: #1f6fff;
+  --blue-2: #d9ecff;
+  --ink: #172033;
+  --muted: #687387;
+  --line: #dfe6ef;
+  --paper: #f7f9fc;
+  --white: #fff;
+  --teal: #0aa6a6;
+  --coral: #ff6b4a;
+  --yellow: #ffcf4a;
+  --green: #58b368;
+  --shadow: 0 18px 50px rgba(17, 29, 53, .12);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+
+.top-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  height: 3px;
+  width: var(--page-progress, 0%);
+  background: var(--blue);
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  padding: 28px 18px;
+  border-right: 1px solid var(--line);
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(12px);
+  overflow: auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: var(--blue);
+  color: white;
+  font-weight: 900;
+}
+.brand strong { display: block; font-size: 18px; }
+.brand span { color: var(--muted); font-size: 12px; }
+
+.toc {
+  display: grid;
+  gap: 6px;
+}
+.toc a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #3c485b;
+  text-decoration: none;
+  font-size: 14px;
+}
+.toc a:hover, .toc a.active {
+  background: #eef5ff;
+  color: var(--blue);
+}
+
+.side-note {
+  margin-top: 24px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfcff;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+main {
+  min-width: 0;
+}
+
+.hero {
+  padding: 56px 48px 34px;
+  background:
+    linear-gradient(135deg, rgba(31,111,255,.10), rgba(10,166,166,.09) 48%, rgba(255,207,74,.14)),
+    #fff;
+  border-bottom: 1px solid var(--line);
+}
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid rgba(31,111,255,.25);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 800;
+}
+h1 {
+  max-width: 1000px;
+  margin: 22px 0 16px;
+  font-size: clamp(34px, 5vw, 68px);
+  line-height: 1.03;
+  letter-spacing: 0;
+}
+.lead {
+  max-width: 880px;
+  margin: 0;
+  color: #3e4a60;
+  font-size: 18px;
+  line-height: 1.7;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.btn {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: white;
+  color: var(--ink);
+  font-weight: 800;
+}
+.btn.primary {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: white;
+}
+.btn.ghost {
+  background: transparent;
+}
+.btn.icon {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+}
+.btn[aria-pressed="true"] {
+  border-color: var(--blue);
+  background: #eef5ff;
+  color: var(--blue);
+}
+
+.section {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 42px 32px;
+}
+.section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+h2 {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 38px);
+  letter-spacing: 0;
+}
+.section-desc {
+  max-width: 760px;
+  margin: 8px 0 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 8px 24px rgba(17,29,53,.05);
+}
+.panel-pad { padding: 22px; }
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+.grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.metric {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+.metric b {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+.metric p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.agenda-table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.agenda-table th, .agenda-table td {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.55;
+}
+.agenda-table th {
+  background: #f1f6ff;
+  color: #284166;
+  font-size: 13px;
+}
+.agenda-table tr:last-child td { border-bottom: 0; }
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #edf2f8;
+  color: #42526a;
+  font-size: 12px;
+  font-weight: 800;
+}
+.tag.must { background: #eaf2ff; color: var(--blue); }
+.tag.hold { background: #fff3df; color: #9a5f00; }
+.tag.later { background: #eef8f0; color: #27703b; }
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(120px, 1fr));
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.week {
+  min-height: 150px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+}
+.week strong { display: block; margin-bottom: 8px; }
+.week span { display: block; color: var(--blue); font-size: 12px; font-weight: 900; }
+.week p { margin: 8px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+.module-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.thumbnail-lab {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 20px;
+  align-items: start;
+}
+.thumb-stage {
+  min-height: 430px;
+  padding: 22px;
+  border-radius: 8px;
+  background: #101827;
+  color: white;
+}
+.thumb-card {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.yt-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, #253a68, #1f6fff 42%, #ffcf4a 43%, #ff6b4a 76%, #101827);
+}
+.yt-thumb::before {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 1px solid rgba(255,255,255,.32);
+  border-radius: 50%;
+}
+.yt-thumb::after {
+  content: "16:9 ORIGINAL";
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  padding: 6px 8px;
+  border-radius: 5px;
+  background: rgba(0,0,0,.45);
+  color: white;
+  font-size: 11px;
+  letter-spacing: 0;
+}
+.thumb-title {
+  margin: 14px 0 4px;
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 900;
+}
+.thumb-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: rgba(255,255,255,.74);
+  font-size: 13px;
+}
+.style-frame .thumb-card {
+  padding: 16px;
+  border: 8px solid var(--yellow);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+.style-frame .thumb-meta { color: var(--muted); }
+.style-frame .thumb-card::before {
+  content: "egloos curated";
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: var(--blue);
+  color: white;
+  font-size: 12px;
+  font-weight: 900;
+}
+.style-meta .thumb-card {
+  overflow: hidden;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+.style-meta .thumb-title, .style-meta .thumb-meta {
+  padding-left: 18px;
+  padding-right: 18px;
+}
+.style-meta .thumb-meta { padding-bottom: 18px; color: var(--muted); }
+.style-collection .thumb-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 8px;
+  background: #eaf8f8;
+  color: var(--ink);
+}
+.style-collection .thumb-title::before {
+  content: "COLLECTION 04";
+  display: block;
+  margin-bottom: 8px;
+  color: var(--teal);
+  font-size: 12px;
+}
+.style-collection .thumb-meta { color: var(--muted); }
+.style-editorial .thumb-card {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 18px;
+  align-items: center;
+}
+.style-editorial .thumb-title {
+  margin-top: 0;
+  font-size: 32px;
+}
+.style-editorial .editorial-copy {
+  display: block;
+  padding: 20px;
+  border-left: 5px solid var(--coral);
+  background: #fff;
+  color: var(--ink);
+}
+.style-editorial .thumb-meta { color: var(--muted); }
+.editorial-copy { display: none; }
+
+.decision-list {
+  display: grid;
+  gap: 10px;
+}
+.decision-list label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.decision-list input { margin-top: 4px; }
+
+.clip-lab {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 20px;
+}
+.field {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.field label {
+  font-size: 13px;
+  font-weight: 900;
+}
+.field textarea, .field input, .field select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: white;
+}
+.field textarea { min-height: 120px; resize: vertical; }
+.clip-stage {
+  display: grid;
+  place-items: center;
+  min-height: 560px;
+  border-radius: 8px;
+  background: #e7edf5;
+}
+.clip-card {
+  display: grid;
+  align-content: space-between;
+  width: min(340px, 88vw);
+  height: 604px;
+  padding: 28px;
+  border-radius: 8px;
+  background: #142033;
+  color: white;
+  box-shadow: var(--shadow);
+}
+.clip-card.feed {
+  width: min(430px, 88vw);
+  height: 538px;
+  background: #fff;
+  color: var(--ink);
+}
+.clip-card.link {
+  width: min(620px, 88vw);
+  height: 325px;
+  background: #fff9e9;
+  color: var(--ink);
+}
+.quote {
+  font-size: 28px;
+  line-height: 1.35;
+  font-weight: 900;
+  word-break: keep-all;
+}
+.clip-card.feed .quote { font-size: 25px; }
+.clip-card.link .quote { font-size: 23px; }
+.clip-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid rgba(255,255,255,.22);
+  padding-top: 16px;
+  font-size: 13px;
+}
+.clip-card.feed .clip-foot, .clip-card.link .clip-foot {
+  border-top-color: var(--line);
+  color: var(--muted);
+}
+
+.proto-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px;
+  gap: 18px;
+  align-items: start;
+}
+.article-demo {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+}
+.channel-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.channel-id {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--blue-2);
+  color: var(--blue);
+  font-weight: 900;
+}
+.article-demo h3 {
+  margin: 22px 0 8px;
+  font-size: clamp(26px, 4vw, 42px);
+  letter-spacing: 0;
+}
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 14px 0 24px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.keypoint {
+  margin: 22px 0;
+  padding: 18px;
+  border-left: 5px solid var(--blue);
+  background: #f2f7ff;
+  line-height: 1.7;
+}
+.article-demo p {
+  color: #38445a;
+  font-size: 17px;
+  line-height: 1.9;
+}
+.read-rail {
+  position: sticky;
+  top: 22px;
+  display: grid;
+  place-items: center;
+  min-height: 520px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: white;
+  overflow: hidden;
+}
+.rail-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--read-progress, 0%);
+  background: var(--rail-color, #d9ecff);
+}
+.rail-actions {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 10px;
+}
+.rail-actions .btn.icon {
+  border-radius: 50%;
+  background: rgba(255,255,255,.92);
+}
+.rail-top {
+  position: absolute;
+  bottom: 12px;
+  z-index: 1;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: none;
+  place-items: center;
+  padding: 20px;
+  background: rgba(15, 24, 39, .5);
+}
+.modal-backdrop.open { display: grid; }
+.modal {
+  width: min(480px, 100%);
+  padding: 24px;
+  border-radius: 8px;
+  background: white;
+  box-shadow: var(--shadow);
+}
+.modal h3 { margin: 0 0 8px; font-size: 24px; }
+.modal p { margin: 0 0 18px; color: var(--muted); line-height: 1.6; }
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.switch-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.switch {
+  display: inline-flex;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f6f8fb;
+}
+.switch button {
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 12px;
+  background: transparent;
+  font-weight: 900;
+}
+.switch button.on {
+  background: var(--blue);
+  color: white;
+}
+
+.search-list {
+  display: grid;
+  gap: 12px;
+}
+.post-row {
+  display: grid;
+  grid-template-columns: 220px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+}
+.post-row .yt-thumb { min-height: 120px; }
+.post-row h4 { margin: 0 0 8px; font-size: 19px; }
+.post-row p { margin: 0; color: var(--muted); line-height: 1.5; }
+.score {
+  display: grid;
+  place-items: center;
+  min-width: 74px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #f1f6ff;
+  color: var(--blue);
+  font-weight: 900;
+}
+
+.feature-box {
+  display: none;
+  margin-top: 14px;
+  padding: 18px;
+  border: 1px dashed #9fb8d8;
+  border-radius: 8px;
+  background: #f8fbff;
+}
+.feature-box.show { display: block; }
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 10px;
+  background: white;
+  font-weight: 800;
+}
+
+.mypick {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: 16px;
+}
+.login-card {
+  padding: 22px;
+  border-radius: 8px;
+  background: #13233a;
+  color: white;
+}
+.login-card p { color: rgba(255,255,255,.72); line-height: 1.6; }
+.feed-card {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+}
+.feed-card strong { display: block; margin-bottom: 6px; }
+.feed-card p { margin: 0; color: var(--muted); line-height: 1.5; }
+
+.cheer-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+.cheer {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+}
+.cheer b { display: block; margin-bottom: 4px; }
+.cheer span { color: var(--muted); }
+
+.footer {
+  padding: 32px;
+  border-top: 1px solid var(--line);
+  background: #121a2a;
+  color: rgba(255,255,255,.72);
+  text-align: center;
+}
+
+@media (max-width: 980px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .sidebar {
+    position: static;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .toc {
+    display: flex;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .toc a { white-space: nowrap; }
+  .hero { padding: 38px 22px 28px; }
+  .section { padding: 34px 18px; }
+  .grid.cols-2, .grid.cols-3, .grid.cols-4,
+  .thumbnail-lab, .clip-lab, .proto-grid, .mypick {
+    grid-template-columns: 1fr;
+  }
+  .read-rail {
+    position: fixed;
+    right: 14px;
+    bottom: 18px;
+    top: auto;
+    z-index: 30;
+    width: 56px;
+    min-height: 190px;
+  }
+  .post-row { grid-template-columns: 1fr; }
+  .post-row .yt-thumb { min-height: auto; }
+  .thumbnail-lab { gap: 14px; }
+  .style-editorial .thumb-card { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="top-progress" aria-hidden="true"></div>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#top" aria-label="egloos workshop top">
+      <span class="brand-mark">eg</span>
+      <span><strong>워크샵 준비</strong><span>0609-1724 기준</span></span>
+    </a>
+    <nav class="toc" aria-label="워크샵 목차">
+      <a href="#goals">0. 목표</a>
+      <a href="#agenda">1. 목차</a>
+      <a href="#wbs">2. WBS</a>
+      <a href="#scope">3. 범위</a>
+      <a href="#thumbs">4. 썸네일</a>
+      <a href="#clips">5. 문장 클립</a>
+      <a href="#prototype">6. 작동 UI</a>
+      <a href="#issues">7. 결정 질문</a>
+    </nav>
+    <div class="side-note">회의 흐름은 문서 합의에서 시작해, UI 모듈을 직접 조작하며 결정 질문을 좁히는 구조입니다.</div>
+  </aside>
+
+  <main id="top">
+    <section class="hero">
+      <div class="kicker">Mobile-first Responsive Web · 8주 UX/UI Workshop</div>
+      <h1>egloos 워크샵 아젠다와 작동형 UI 아이데이션</h1>
+      <p class="lead">기준 파일의 준비 항목을 회의 진행 순서로 재구성하고, 핵심 UI 모듈을 실제로 눌러볼 수 있는 프로토타입으로 묶었습니다. 썸네일, 문장 클립, 읽기 진행바, 구독 2단계, 스펙아웃 토글을 한 자리에서 확인합니다.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#thumbs">UI 모듈 보기</a>
+        <a class="btn" href="#prototype">작동 프로토타입 보기</a>
+      </div>
+    </section>
+
+    <section class="section" id="goals">
+      <div class="section-head">
+        <div>
+          <h2>0. 워크샵 목표</h2>
+          <p class="section-desc">클라이언트와 합의해야 하는 산출물, 범위, UI 방향, 개발 미확정 이슈를 워크샵 안에서 분리해 결정합니다.</p>
+        </div>
+      </div>
+      <div class="grid cols-4">
+        <div class="metric"><b>WBS 합의</b><p>8주 UX/UI 일정, 검토 게이트, FE 우선 전달 순서를 정합니다.</p></div>
+        <div class="metric"><b>범위 확정</b><p>포함, 스펙아웃, 후속 개발 항목을 피처플래그 기준으로 나눕니다.</p></div>
+        <div class="metric"><b>UI 방향</b><p>모바일 우선, 연속 소비, 로그인 유도, 매거진형 큐레이션을 검증합니다.</p></div>
+        <div class="metric"><b>오픈 이슈</b><p>MyPick, 인기태그, 티어 산출, 받은 반응 정책의 결정을 요청합니다.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="agenda">
+      <div class="section-head">
+        <div>
+          <h2>1. 전체 목차</h2>
+          <p class="section-desc">회의를 진행할 때 바로 사용할 수 있는 순서입니다. 각 항목은 합의 결과가 남는 형태로 구성했습니다.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <table class="agenda-table">
+          <thead><tr><th>순서</th><th>아젠다</th><th>확인 산출물</th><th>합의 결과</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>프로젝트 전제 및 WBS</td><td>8주 일정, 핵심 7개 화면, 모바일 우선 기준</td><td>주차별 산출물 승인</td></tr>
+            <tr><td>2</td><td>화면별 우선순위와 스펙아웃</td><td>포함/미노출/후속 기능 표</td><td>1차 런칭 범위 승인</td></tr>
+            <tr><td>3</td><td>UI 모듈 아이데이션</td><td>썸네일, 문장 클립, 진행바, 구독 UX</td><td>A안 발전 방향 선택</td></tr>
+            <tr><td>4</td><td>모바일 우선 반응형 검토</td><td>하단 탭, 캐러셀, 플로팅 액션</td><td>검수 해상도와 동작 원칙</td></tr>
+            <tr><td>5</td><td>BE 미확정 이슈</td><td>MyPick, 인기태그, 티어, 받은 반응</td><td>개발 검토 질문 확정</td></tr>
+            <tr><td>6</td><td>다음 액션</td><td>디자인 시안, 요구정의, 핸드오프 패키지</td><td>담당/일정/리뷰 방식</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="wbs">
+      <div class="section-head">
+        <div>
+          <h2>2. 8주 WBS</h2>
+          <p class="section-desc">개발 수행 계획이 아니라 UX/UI 산출물 중심의 일정입니다. 3~5주 차에는 FE 개발 일정에 맞춰 핵심 화면을 우선 전달합니다.</p>
+        </div>
+      </div>
+      <div class="timeline" aria-label="8주 WBS 타임라인">
+        <div class="week"><span>1주</span><strong>워크샵/톤앤매너</strong><p>기획 방향, 로프한 A안, 질문 리스트</p></div>
+        <div class="week"><span>2주</span><strong>리서치/진단</strong><p>레퍼런스, M2T 경험 진단, 개선 기회</p></div>
+        <div class="week"><span>3주</span><strong>UX 전략</strong><p>범위 우선순위, 1차 오픈/후속 구분</p></div>
+        <div class="week"><span>4주</span><strong>IA/플로우</strong><p>화면 목록, 사용자 흐름, 반응형 구조</p></div>
+        <div class="week"><span>5주</span><strong>와이어</strong><p>홈/상세/채널/검색/MY 상태 정의</p></div>
+        <div class="week"><span>6주</span><strong>UI 디자인</strong><p>주요 화면, 썸네일, 문장 클립, 컴포넌트</p></div>
+        <div class="week"><span>7주</span><strong>프로토타입</strong><p>탐색, 읽기, 구독, 보관 플로우 연결</p></div>
+        <div class="week"><span>8주</span><strong>핸드오프</strong><p>요구정의서, 정보구조, QA 지원</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="scope">
+      <div class="section-head">
+        <div>
+          <h2>3. 준비 아이템과 범위</h2>
+          <p class="section-desc">워크샵에서 보여줄 자료와 바로 결정해야 하는 질문을 묶었습니다.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <table class="agenda-table">
+          <thead><tr><th>영역</th><th>준비 아이템</th><th>상태</th><th>결정 질문</th></tr></thead>
+          <tbody>
+            <tr><td>콘텐츠 상세</td><td>세로형 읽기 진행바, 메타 한 줄, 구독/공유/찜 통합</td><td><span class="tag must">MUST</span></td><td>PC와 모바일 액션 구조를 어떻게 축약할 것인가</td></tr>
+            <tr><td>구독</td><td>뉴스레터 구독 1차, 로그인 연동 구독 2차</td><td><span class="tag must">MUST</span></td><td>2차 지연 시 이메일 구독으로 운영 가능한가</td></tr>
+            <tr><td>썸네일</td><td>16:9 원본 유지형 템플릿 4안</td><td><span class="tag must">MUST</span></td><td>자동화 가능한 대표 방향은 무엇인가</td></tr>
+            <tr><td>문장 클립</td><td>스토리/피드/링크 카드 공유 템플릿</td><td><span class="tag must">MUST</span></td><td>1차 구현 포맷과 다운로드 규격은 무엇인가</td></tr>
+            <tr><td>검색</td><td>인기태그, 최신순/인기순, 1열 가로형 카드</td><td><span class="tag hold">스펙아웃</span></td><td>최근 3일 태그 집계 주기를 승인할 것인가</td></tr>
+            <tr><td>채널 상세</td><td>응원 댓글란</td><td><span class="tag hold">스펙아웃</span></td><td>평가 영역 대신 간결 댓글로 갈 것인가</td></tr>
+            <tr><td>MY</td><td>받은 반응/내 활동 최하단 숨김</td><td><span class="tag hold">스펙아웃</span></td><td>활동 데이터 보존 기간과 노출 한도는 무엇인가</td></tr>
+            <tr><td>AI Chat/지식 그래프</td><td>후속 아이디어로 분리</td><td><span class="tag later">후순위</span></td><td>워크샵 자료에서는 방향성 메모로만 둘 것인가</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="thumbs">
+      <div class="section-head">
+        <div>
+          <h2>4. 썸네일 템플릿 아이데이션</h2>
+          <p class="section-desc">원본 유튜브 썸네일 16:9를 유지하고, 썸네일 위 정보 오버레이 없이 플랫폼의 통일감을 만드는 방식입니다.</p>
+        </div>
+      </div>
+      <div class="thumbnail-lab">
+        <div class="thumb-stage style-frame" id="thumbStage">
+          <div class="thumb-card">
+            <div class="yt-thumb"></div>
+            <div class="editorial-copy">
+              <div class="thumb-title">AI 시대의 저작권, 어디까지 허용될까</div>
+              <div class="thumb-meta"><span>기술사회</span><span>12분 읽기</span></div>
+            </div>
+            <div class="thumb-title standard-title">AI 시대의 저작권, 어디까지 허용될까</div>
+            <div class="thumb-meta standard-meta"><span>법과 기술 채널</span><span>12분 읽기</span><span>M2T</span></div>
+          </div>
+        </div>
+        <div class="panel panel-pad">
+          <div class="module-toolbar" role="group" aria-label="썸네일 유형">
+            <button class="btn" data-thumb="style-frame" aria-pressed="true">프레임형</button>
+            <button class="btn" data-thumb="style-meta" aria-pressed="false">메타 바형</button>
+            <button class="btn" data-thumb="style-collection" aria-pressed="false">컬렉션형</button>
+            <button class="btn" data-thumb="style-editorial" aria-pressed="false">에디토리얼형</button>
+          </div>
+          <div class="decision-list">
+            <label><input type="checkbox" checked /> 원본 썸네일 16:9 유지</label>
+            <label><input type="checkbox" checked /> 원본 위 텍스트/정보 오버레이 금지</label>
+            <label><input type="checkbox" /> 카테고리별 컬러 토큰 자동 매핑</label>
+            <label><input type="checkbox" /> 채널별 로고/시리즈 번호 자동 삽입</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="clips">
+      <div class="section-head">
+        <div>
+          <h2>5. 문장 클립 공유 템플릿</h2>
+          <p class="section-desc">클라이언트가 구현 가능하다고 확인한 영역입니다. 문장, 제목, 채널, 포맷을 바꿔 SNS 공유 이미지를 검토합니다.</p>
+        </div>
+      </div>
+      <div class="clip-lab">
+        <div class="panel panel-pad">
+          <div class="field">
+            <label for="quoteInput">공유 문장</label>
+            <textarea id="quoteInput">좋은 지식 콘텐츠는 정보를 전달하는 데서 끝나지 않고, 다음 질문을 만들게 한다.</textarea>
+          </div>
+          <div class="field">
+            <label for="titleInput">콘텐츠 제목</label>
+            <input id="titleInput" value="AI 이후의 읽기 경험" />
+          </div>
+          <div class="field">
+            <label for="channelInput">채널명</label>
+            <input id="channelInput" value="egloos Insight" />
+          </div>
+          <div class="field">
+            <label for="formatSelect">공유 포맷</label>
+            <select id="formatSelect">
+              <option value="story">Instagram Story 9:16</option>
+              <option value="feed">Feed 4:5</option>
+              <option value="link">Link Card 1.91:1</option>
+            </select>
+          </div>
+        </div>
+        <div class="clip-stage">
+          <div class="clip-card" id="clipCard">
+            <div>
+              <div class="tag must">egloos clip</div>
+              <div class="quote" id="quoteText"></div>
+            </div>
+            <div class="clip-foot">
+              <span id="clipTitle"></span>
+              <span id="clipChannel"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="prototype">
+      <div class="section-head">
+        <div>
+          <h2>6. 작동 UI 프로토타입</h2>
+          <p class="section-desc">구독 1차/2차, 세로 진행바, 스펙아웃 토글, 정렬, MyPick, 채널 응원 댓글란을 실제 동작으로 확인합니다.</p>
+        </div>
+      </div>
+
+      <div class="switch-row">
+        <span class="tag must">구독 모드</span>
+        <div class="switch" role="group" aria-label="구독 단계">
+          <button class="on" data-sub-mode="phase1">1차 뉴스레터</button>
+          <button data-sub-mode="phase2">2차 로그인 연동</button>
+        </div>
+        <span id="subModeText">1차: 상태 변화 없이 이메일 구독 모달을 띄웁니다.</span>
+      </div>
+
+      <div class="proto-grid">
+        <article class="article-demo" id="articleDemo">
+          <div class="channel-row">
+            <div class="channel-id">
+              <div class="avatar">법</div>
+              <div><strong>법과 기술 채널</strong><br /><span class="tag">M2T Partner</span></div>
+            </div>
+            <button class="btn primary subscribeBtn">뉴스레터 구독</button>
+          </div>
+          <h3>기술이 빠르게 바꾸는 저작권의 감각</h3>
+          <div class="article-meta"><span>12분 읽기</span><span>테크·사회</span><span>2026.06.09</span></div>
+          <div class="keypoint"><b>KEYPOINT</b><br />이 콘텐츠 상세의 우측에는 스티키 목차 대신 세로형 진행바를 둡니다. 진행바 안에서 구독, 공유, 찜, 맨위로 이동을 처리합니다.</div>
+          <p>영상 기반 콘텐츠를 텍스트로 바꾸는 경험에서는 읽는 속도와 훑어보는 속도가 함께 중요합니다. 사용자는 본문을 깊게 읽다가도 특정 문장이나 요약을 빠르게 저장하고 공유하고 싶어합니다.</p>
+          <p>이때 진행바는 단순한 위치 표시가 아니라 독서 행동을 모아주는 얇은 도구가 됩니다. 콘텐츠 우측에 밀착해 본문을 방해하지 않고, 필요한 순간에 구독과 찜 같은 행동을 떠올리게 합니다.</p>
+          <p>모바일에서는 같은 구조를 그대로 옮기기보다 상단 진행선과 우하단 플로팅 버튼으로 축약합니다. 중요한 것은 사용자가 읽는 중간에 다음 행동을 잃지 않도록 하는 것입니다.</p>
+          <p>관련 콘텐츠, 채널 구독, 문장 클립 공유는 한 편을 다 읽은 뒤에도 이어지는 소비를 만들기 위한 장치입니다. 이 장치들이 과하지 않게 연결될수록 지식 플랫폼다운 리텐션이 생깁니다.</p>
+        </article>
+        <aside class="read-rail" aria-label="읽기 진행바">
+          <div class="rail-fill"></div>
+          <div class="rail-actions">
+            <button class="btn icon subscribeBtn" title="구독">✉</button>
+            <button class="btn icon" id="shareBtn" title="공유">↗</button>
+            <button class="btn icon" id="saveBtn" title="찜">♡</button>
+          </div>
+          <button class="btn icon rail-top" id="topBtn" title="맨 위로">↑</button>
+        </aside>
+      </div>
+
+      <div class="section-head" style="margin-top:34px">
+        <div>
+          <h2 style="font-size:28px">검색·전체 포스트 스펙아웃</h2>
+          <p class="section-desc">인기태그는 UI 선구현 후 BE 집계 전까지 숨김 처리합니다. 정렬은 최신순/인기순 전환을 시연합니다.</p>
+        </div>
+      </div>
+      <div class="panel panel-pad">
+        <div class="switch-row">
+          <button class="btn" id="tagToggle" aria-pressed="false">인기태그 노출</button>
+          <div class="switch" role="group" aria-label="정렬">
+            <button class="on" data-sort="latest">최신순</button>
+            <button data-sort="popular">인기순</button>
+          </div>
+        </div>
+        <div class="feature-box" id="tagBox">
+          <div class="chip-row">
+            <button class="chip">#AI저작권</button>
+            <button class="chip">#경제전망</button>
+            <button class="chip">#기후기술</button>
+            <button class="chip">#미디어리터러시</button>
+          </div>
+        </div>
+        <div class="search-list" id="postList"></div>
+      </div>
+
+      <div class="section-head" style="margin-top:34px">
+        <div>
+          <h2 style="font-size:28px">MyPick 로그인 전/후</h2>
+          <p class="section-desc">개인화 데이터 구축 전에는 숨김이 기본입니다. 워크샵에서는 로그인 유도 바만 남길지, 영역 전체를 숨길지 결정합니다.</p>
+        </div>
+      </div>
+      <div class="panel panel-pad">
+        <div class="switch-row">
+          <button class="btn" id="loginToggle" aria-pressed="false">로그인 상태 보기</button>
+        </div>
+        <div class="mypick" id="mypick">
+          <div class="login-card">
+            <h3>나에게 맞는 지식 피드</h3>
+            <p id="mypickLead">관심 분야와 구독 채널을 기반으로 MyPick을 만들려면 로그인이 필요합니다.</p>
+            <button class="btn primary" id="mypickAction">로그인하고 시작</button>
+          </div>
+          <div class="grid" id="mypickFeed">
+            <div class="feed-card"><strong>로그인 전 표시 정책</strong><p>개인화 BE 전에는 전체 영역 숨김 또는 로그인 유도 바만 노출 중 선택이 필요합니다.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:34px">
+        <div>
+          <h2 style="font-size:28px">채널 응원 댓글란</h2>
+          <p class="section-desc">시청자 평가를 대체하는 간결한 초안입니다. 기본은 스펙아웃 숨김으로 두고 필요 시 노출합니다.</p>
+        </div>
+      </div>
+      <div class="panel panel-pad">
+        <button class="btn" id="cheerToggle" aria-pressed="false">응원 댓글란 노출</button>
+        <div class="feature-box" id="cheerBox">
+          <div class="field">
+            <label for="cheerInput">응원 남기기</label>
+            <input id="cheerInput" placeholder="이 채널에 남길 응원을 입력하세요" />
+          </div>
+          <button class="btn primary" id="cheerAdd">등록</button>
+          <div class="cheer-list" id="cheerList">
+            <div class="cheer"><b>지식독자</b><span>어려운 주제를 늘 쉽게 풀어줘서 계속 보게 됩니다.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="issues">
+      <div class="section-head">
+        <div>
+          <h2>7. 워크샵 결정 질문</h2>
+          <p class="section-desc">회의 종료 전에 담당자와 다음 확인 시점을 붙여야 하는 질문입니다.</p>
+        </div>
+      </div>
+      <div class="grid cols-2">
+        <div class="metric"><b>썸네일 자동화</b><p>4개 방향 중 어느 템플릿을 A안으로 발전시킬지, 채널/카테고리 컬러 규칙을 둘지 결정합니다.</p></div>
+        <div class="metric"><b>문장 클립 포맷</b><p>스토리 9:16을 1차로 둘지, 피드 4:5와 링크 카드까지 같이 설계할지 결정합니다.</p></div>
+        <div class="metric"><b>개인화 노출</b><p>MyPick은 데이터 구축 전 완전 숨김인지, 로그인 유도 바만 노출인지 결정합니다.</p></div>
+        <div class="metric"><b>통계 산출</b><p>독서 티어, 관심 분야 비율, 받은 반응을 실시간으로 계산할지 1일 1회 배치로 둘지 결정합니다.</p></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      기준 문서: 01.킥오프/워크샵준비-0609-1724.md · 산출물: 목차, 준비 아이템, 작동 UI 프로토타입
+    </footer>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">뉴스레터 구독</h3>
+    <p id="modalDesc">이메일을 입력하면 이 채널의 새 글을 뉴스레터로 받아볼 수 있습니다. 1차 구독에서는 버튼 상태가 구독중으로 바뀌지 않습니다.</p>
+    <div class="field">
+      <label for="emailInput">이메일</label>
+      <input id="emailInput" placeholder="reader@example.com" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn" id="modalClose">닫기</button>
+      <button class="btn primary" id="modalConfirm">확인</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+let subscriptionMode = "phase1";
+let subscribed = false;
+
+const posts = [
+  { title: "AI 시대의 저작권, 어디까지 허용될까", desc: "영상 기반 토론을 읽기 좋은 구조로 재편집한 콘텐츠", date: "2026.06.09", views: 9320 },
+  { title: "기후 기술을 둘러싼 투자 지형", desc: "정책, 기업, 연구 흐름을 한 번에 훑는 M2T 요약", date: "2026.06.08", views: 12840 },
+  { title: "뉴스레터가 다시 강해지는 이유", desc: "구독 관계와 리텐션을 만드는 콘텐츠 운영 전략", date: "2026.06.06", views: 7420 }
+];
+
+function updatePageProgress() {
+  const scrollTop = window.scrollY;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const percent = max > 0 ? Math.min(100, Math.max(0, (scrollTop / max) * 100)) : 0;
+  document.documentElement.style.setProperty("--page-progress", percent + "%");
+
+  const article = $("#articleDemo");
+  if (article) {
+    const rect = article.getBoundingClientRect();
+    const total = rect.height - window.innerHeight * 0.45;
+    const read = Math.min(total, Math.max(0, window.innerHeight * 0.35 - rect.top));
+    const readPercent = total > 0 ? Math.round((read / total) * 100) : 0;
+    document.documentElement.style.setProperty("--read-progress", readPercent + "%");
+    const color = readPercent < 35 ? "#d9ecff" : readPercent < 70 ? "#7dbdff" : "#1f6fff";
+    document.documentElement.style.setProperty("--rail-color", color);
+  }
+}
+
+function updateActiveToc() {
+  const sections = $$("section[id]");
+  let current = sections[0]?.id;
+  sections.forEach(section => {
+    if (section.getBoundingClientRect().top < 140) current = section.id;
+  });
+  $$(".toc a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + current));
+}
+
+function setThumbStyle(style) {
+  const stage = $("#thumbStage");
+  stage.className = "thumb-stage " + style;
+  $$("[data-thumb]").forEach(btn => btn.setAttribute("aria-pressed", btn.dataset.thumb === style ? "true" : "false"));
+}
+
+function updateClip() {
+  $("#quoteText").textContent = $("#quoteInput").value;
+  $("#clipTitle").textContent = $("#titleInput").value;
+  $("#clipChannel").textContent = $("#channelInput").value;
+  $("#clipCard").className = "clip-card " + $("#formatSelect").value;
+}
+
+function updateSubscribeButtons() {
+  const label = subscriptionMode === "phase1" ? "뉴스레터 구독" : subscribed ? "구독중" : "구독";
+  $$(".subscribeBtn").forEach(btn => {
+    btn.textContent = btn.classList.contains("icon") ? "✉" : label;
+    btn.classList.toggle("primary", !subscribed || subscriptionMode === "phase1");
+    btn.setAttribute("aria-pressed", subscribed && subscriptionMode === "phase2" ? "true" : "false");
+  });
+  $("#subModeText").textContent = subscriptionMode === "phase1"
+    ? "1차: 상태 변화 없이 이메일 구독 모달을 띄웁니다."
+    : "2차: 클릭 후 구독중 상태로 전환하고 뉴스레터 연결을 제안합니다.";
+}
+
+function openSubscribeModal() {
+  const phase2 = subscriptionMode === "phase2";
+  $("#modalTitle").textContent = phase2 ? "구독 완료" : "뉴스레터 구독";
+  $("#modalDesc").textContent = phase2
+    ? "이 채널을 구독중으로 전환했습니다. 이메일 뉴스레터도 연결하면 새 글을 놓치지 않을 수 있습니다."
+    : "이메일을 입력하면 이 채널의 새 글을 뉴스레터로 받아볼 수 있습니다. 1차 구독에서는 버튼 상태가 구독중으로 바뀌지 않습니다.";
+  $("#modalBackdrop").classList.add("open");
+}
+
+function renderPosts(sort = "latest") {
+  const sorted = [...posts].sort((a, b) => sort === "popular" ? b.views - a.views : b.date.localeCompare(a.date));
+  $("#postList").innerHTML = sorted.map(post => `
+    <div class="post-row">
+      <div class="yt-thumb" aria-hidden="true"></div>
+      <div>
+        <h4>${post.title}</h4>
+        <p>${post.desc}</p>
+        <p>${post.date} · 10분 읽기 · 법과 기술 채널</p>
+      </div>
+      <div class="score">${post.views.toLocaleString()}<br />PV</div>
+    </div>
+  `).join("");
+}
+
+function setLoginState(isLoggedIn) {
+  $("#loginToggle").setAttribute("aria-pressed", isLoggedIn ? "true" : "false");
+  $("#loginToggle").textContent = isLoggedIn ? "로그인 전 보기" : "로그인 상태 보기";
+  $("#mypickLead").textContent = isLoggedIn
+    ? "구독 채널과 관심 분야를 바탕으로 오늘 읽을 콘텐츠를 정리했습니다."
+    : "관심 분야와 구독 채널을 기반으로 MyPick을 만들려면 로그인이 필요합니다.";
+  $("#mypickAction").textContent = isLoggedIn ? "전체 채널 보기" : "로그인하고 시작";
+  $("#mypickFeed").innerHTML = isLoggedIn ? `
+    <div class="feed-card"><strong>구독 채널 최신글</strong><p>법과 기술 채널에서 새 M2T 포스트 2개가 발행되었습니다.</p></div>
+    <div class="feed-card"><strong>관심 분야 추천</strong><p>AI, 미디어, 경제 카테고리에서 읽기 좋은 글을 골랐습니다.</p></div>
+    <div class="feed-card"><strong>이어서 읽기</strong><p>어제 62%까지 읽은 콘텐츠를 이어서 볼 수 있습니다.</p></div>
+  ` : `
+    <div class="feed-card"><strong>로그인 전 표시 정책</strong><p>개인화 BE 전에는 전체 영역 숨김 또는 로그인 유도 바만 노출 중 선택이 필요합니다.</p></div>
+  `;
+}
+
+$$("[data-thumb]").forEach(btn => btn.addEventListener("click", () => setThumbStyle(btn.dataset.thumb)));
+["quoteInput", "titleInput", "channelInput", "formatSelect"].forEach(id => $("#" + id).addEventListener("input", updateClip));
+$("#formatSelect").addEventListener("change", updateClip);
+
+$$("[data-sub-mode]").forEach(btn => btn.addEventListener("click", () => {
+  subscriptionMode = btn.dataset.subMode;
+  subscribed = false;
+  $$("[data-sub-mode]").forEach(item => item.classList.toggle("on", item === btn));
+  updateSubscribeButtons();
+}));
+
+$$(".subscribeBtn").forEach(btn => btn.addEventListener("click", () => {
+  if (subscriptionMode === "phase2") subscribed = true;
+  updateSubscribeButtons();
+  openSubscribeModal();
+}));
+
+$("#modalClose").addEventListener("click", () => $("#modalBackdrop").classList.remove("open"));
+$("#modalConfirm").addEventListener("click", () => $("#modalBackdrop").classList.remove("open"));
+$("#modalBackdrop").addEventListener("click", e => {
+  if (e.target.id === "modalBackdrop") $("#modalBackdrop").classList.remove("open");
+});
+
+$("#shareBtn").addEventListener("click", () => alert("공유 모달 또는 문장 클립 생성 플로우로 연결합니다."));
+$("#saveBtn").addEventListener("click", e => {
+  e.currentTarget.textContent = e.currentTarget.textContent === "♡" ? "♥" : "♡";
+});
+$("#topBtn").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+$("#tagToggle").addEventListener("click", e => {
+  const isOn = e.currentTarget.getAttribute("aria-pressed") === "true";
+  e.currentTarget.setAttribute("aria-pressed", isOn ? "false" : "true");
+  e.currentTarget.textContent = isOn ? "인기태그 노출" : "인기태그 숨김";
+  $("#tagBox").classList.toggle("show", !isOn);
+});
+
+$$("[data-sort]").forEach(btn => btn.addEventListener("click", () => {
+  $$("[data-sort]").forEach(item => item.classList.toggle("on", item === btn));
+  renderPosts(btn.dataset.sort);
+}));
+
+$("#loginToggle").addEventListener("click", e => {
+  const next = e.currentTarget.getAttribute("aria-pressed") !== "true";
+  setLoginState(next);
+});
+
+$("#cheerToggle").addEventListener("click", e => {
+  const isOn = e.currentTarget.getAttribute("aria-pressed") === "true";
+  e.currentTarget.setAttribute("aria-pressed", isOn ? "false" : "true");
+  e.currentTarget.textContent = isOn ? "응원 댓글란 노출" : "응원 댓글란 숨김";
+  $("#cheerBox").classList.toggle("show", !isOn);
+});
+
+$("#cheerAdd").addEventListener("click", () => {
+  const value = $("#cheerInput").value.trim();
+  if (!value) return;
+  const item = document.createElement("div");
+  item.className = "cheer";
+  item.innerHTML = `<b>워크샵 참여자</b><span>${value.replace(/[<>&]/g, char => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[char]))}</span>`;
+  $("#cheerList").prepend(item);
+  $("#cheerInput").value = "";
+});
+
+window.addEventListener("scroll", () => {
+  updatePageProgress();
+  updateActiveToc();
+}, { passive: true });
+window.addEventListener("resize", updatePageProgress);
+
+updateClip();
+updateSubscribeButtons();
+renderPosts();
+setLoginState(false);
+updatePageProgress();
+updateActiveToc();
+</script>
+</body>
+</html>
